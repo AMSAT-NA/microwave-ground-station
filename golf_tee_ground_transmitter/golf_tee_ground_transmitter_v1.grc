@@ -1987,7 +1987,7 @@ blocks:
     bus_structure: null
     coordinate: [872, 4632.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: blocks_unpacked_to_packed_xx_0
   id: blocks_unpacked_to_packed_xx
   parameters:
@@ -2259,14 +2259,14 @@ blocks:
     len_tag_key: ''
     samplerate: int(samp_rate_tx/1)
     type: fc32
-    uri: uri
+    uri: usb:3.2.5
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [1136, 4444.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: low_pass_filter_0_0
   id: low_pass_filter
   parameters:
@@ -2360,7 +2360,7 @@ blocks:
     bus_structure: null
     coordinate: [1136, 4648.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: note_0_0
   id: note
   parameters:

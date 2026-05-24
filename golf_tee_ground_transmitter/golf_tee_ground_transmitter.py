@@ -27,7 +27,7 @@ from PyQt5 import Qt
 from argparse import ArgumentParser
 from gnuradio.eng_arg import eng_float, intx
 from gnuradio import eng_notation
-from gnuradio import network
+from gnuradio import iio
 import sip
 
 
@@ -121,6 +121,13 @@ class golf_tee_ground_transmitter(gr.top_block, Qt.QWidget):
         # Blocks
         ##################################################
 
+        self._gain_tx_range = qtgui.Range(0.0, 40, 1.0, 10.0, 200)
+        self._gain_tx_win = qtgui.RangeWidget(self._gain_tx_range, self.set_gain_tx, "Tx Atten (Pluto)", "counter_slider", float, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._gain_tx_win, 4, 1, 1, 1)
+        for r in range(4, 5):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(1, 2):
+            self.top_grid_layout.setColumnStretch(c, 1)
         self._freq_tx_range = qtgui.Range(25e6, 6e9, 10, 1264500000, 2000)
         self._freq_tx_win = qtgui.RangeWidget(self._freq_tx_range, self.set_freq_tx, "TX Frequency", "counter_slider", float, QtCore.Qt.Horizontal)
         self.top_grid_layout.addWidget(self._freq_tx_win, 4, 0, 1, 1)
@@ -201,7 +208,6 @@ class golf_tee_ground_transmitter(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setRowStretch(r, 1)
         for c in range(0, 4):
             self.top_grid_layout.setColumnStretch(c, 1)
-        self.network_udp_sink_0 = network.udp_sink(gr.sizeof_gr_complex, 1, '127.0.0.1', 2000, 0, 1472, False)
         _nbfm_enable_check_box = Qt.QCheckBox("Enable NBFM")
         self._nbfm_enable_choices = {True: 1, False: 0}
         self._nbfm_enable_choices_inv = dict((v,k) for k,v in self._nbfm_enable_choices.items())
@@ -216,13 +222,13 @@ class golf_tee_ground_transmitter(gr.top_block, Qt.QWidget):
         self._lsb_enable_callback(self.lsb_enable)
         _lsb_enable_check_box.stateChanged.connect(lambda i: self.set_lsb_enable(self._lsb_enable_choices[bool(i)]))
         self.top_layout.addWidget(_lsb_enable_check_box)
-        self._gain_tx_range = qtgui.Range(0.0, 40, 1.0, 10.0, 200)
-        self._gain_tx_win = qtgui.RangeWidget(self._gain_tx_range, self.set_gain_tx, "Tx Atten (Pluto)", "counter_slider", float, QtCore.Qt.Horizontal)
-        self.top_grid_layout.addWidget(self._gain_tx_win, 4, 1, 1, 1)
-        for r in range(4, 5):
-            self.top_grid_layout.setRowStretch(r, 1)
-        for c in range(1, 2):
-            self.top_grid_layout.setColumnStretch(c, 1)
+        self.iio_pluto_sink_0 = iio.fmcomms2_sink_fc32('usb:3.2.5' if 'usb:3.2.5' else iio.get_pluto_uri(), [True, True], 32768, False)
+        self.iio_pluto_sink_0.set_len_tag_key('')
+        self.iio_pluto_sink_0.set_bandwidth(2200000)
+        self.iio_pluto_sink_0.set_frequency(int(freq_tx))
+        self.iio_pluto_sink_0.set_samplerate((int(samp_rate_tx/1)))
+        self.iio_pluto_sink_0.set_attenuation(0, gain_tx)
+        self.iio_pluto_sink_0.set_filter_params('Auto', '', 0, 0)
         _data_enable_check_box = Qt.QCheckBox("Enable Data")
         self._data_enable_choices = {True: 1, False: 0}
         self._data_enable_choices_inv = dict((v,k) for k,v in self._data_enable_choices.items())
@@ -244,7 +250,6 @@ class golf_tee_ground_transmitter(gr.top_block, Qt.QWidget):
         self._bpsk_enable_callback(self.bpsk_enable)
         _bpsk_enable_check_box.stateChanged.connect(lambda i: self.set_bpsk_enable(self._bpsk_enable_choices[bool(i)]))
         self.top_layout.addWidget(_bpsk_enable_check_box)
-        self.blocks_throttle2_1 = blocks.throttle( gr.sizeof_gr_complex*1, samp_rate, True, 0 if "auto" == "auto" else max( int(float(0.1) * samp_rate) if "auto" == "time" else int(0.1), 1) )
         self.blocks_null_source_1_1 = blocks.null_source(gr.sizeof_gr_complex*1)
         self.blocks_null_source_1 = blocks.null_source(gr.sizeof_gr_complex*1)
         self.blocks_null_source_0_2 = blocks.null_source(gr.sizeof_gr_complex*1)
@@ -275,14 +280,13 @@ class golf_tee_ground_transmitter(gr.top_block, Qt.QWidget):
         self.connect((self.blocks_add_xx_0, 0), (self.qtgui_freq_sink_x_2, 0))
         self.connect((self.blocks_add_xx_2, 0), (self.rational_resampler_xxx_2, 0))
         self.connect((self.blocks_multiply_const_vxx_0_0_1_0_0_0_0_0, 0), (self.blocks_add_xx_2, 0))
-        self.connect((self.blocks_multiply_const_vxx_2, 0), (self.blocks_throttle2_1, 0))
+        self.connect((self.blocks_multiply_const_vxx_2, 0), (self.iio_pluto_sink_0, 0))
         self.connect((self.blocks_multiply_xx_4, 0), (self.blocks_add_xx_0, 1))
         self.connect((self.blocks_null_source_0, 0), (self.blocks_add_xx_0, 0))
         self.connect((self.blocks_null_source_0_1, 0), (self.blocks_add_xx_0, 2))
         self.connect((self.blocks_null_source_0_2, 0), (self.blocks_add_xx_0, 3))
         self.connect((self.blocks_null_source_1, 0), (self.blocks_add_xx_2, 2))
         self.connect((self.blocks_null_source_1_1, 0), (self.blocks_add_xx_2, 1))
-        self.connect((self.blocks_throttle2_1, 0), (self.network_udp_sink_0, 0))
         self.connect((self.rational_resampler_xxx_2, 0), (self.blocks_multiply_xx_4, 0))
 
 
@@ -407,6 +411,7 @@ class golf_tee_ground_transmitter(gr.top_block, Qt.QWidget):
     def set_samp_rate_tx(self, samp_rate_tx):
         self.samp_rate_tx = samp_rate_tx
         self.analog_sig_source_x_4.set_sampling_freq(self.samp_rate_tx)
+        self.iio_pluto_sink_0.set_samplerate((int(self.samp_rate_tx/1)))
         self.qtgui_freq_sink_x_2.set_frequency_range((self.freq_tx*1), self.samp_rate_tx)
 
     def get_samp_rate_0(self):
@@ -420,7 +425,6 @@ class golf_tee_ground_transmitter(gr.top_block, Qt.QWidget):
 
     def set_samp_rate(self, samp_rate):
         self.samp_rate = samp_rate
-        self.blocks_throttle2_1.set_sample_rate(self.samp_rate)
 
     def get_rx_rrc_taps(self):
         return self.rx_rrc_taps
@@ -447,12 +451,14 @@ class golf_tee_ground_transmitter(gr.top_block, Qt.QWidget):
 
     def set_gain_tx(self, gain_tx):
         self.gain_tx = gain_tx
+        self.iio_pluto_sink_0.set_attenuation(0,self.gain_tx)
 
     def get_freq_tx(self):
         return self.freq_tx
 
     def set_freq_tx(self, freq_tx):
         self.freq_tx = freq_tx
+        self.iio_pluto_sink_0.set_frequency(int(self.freq_tx))
         self.qtgui_freq_sink_x_2.set_frequency_range((self.freq_tx*1), self.samp_rate_tx)
 
     def get_filt_delay(self):
