@@ -27,7 +27,7 @@ from PyQt5 import Qt
 from argparse import ArgumentParser
 from gnuradio.eng_arg import eng_float, intx
 from gnuradio import eng_notation
-from gnuradio import iio
+from gnuradio import network
 import os
 import sip
 
@@ -89,17 +89,10 @@ class golf_tee_ground_receiver(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setRowStretch(r, 1)
         for c in range(3, 4):
             self.top_grid_layout.setColumnStretch(c, 1)
-        self._rit_range = qtgui.Range(-10000, 10000, 1, -7000, 2000)
-        self._rit_win = qtgui.RangeWidget(self._rit_range, self.set_rit, "Fine Tune", "counter_slider", float, QtCore.Qt.Horizontal)
-        self.top_grid_layout.addWidget(self._rit_win, 0, 1, 1, 1)
-        for r in range(0, 1):
-            self.top_grid_layout.setRowStretch(r, 1)
-        for c in range(1, 2):
-            self.top_grid_layout.setColumnStretch(c, 1)
         # Create the options list
         self._mode_options = [0, 1, 2, 3, 4, 5]
         # Create the labels list
-        self._mode_labels = ['AM', 'WBFM', 'USB', 'LSB', 'NBFM', 'Carrier']
+        self._mode_labels = ['AM', 'WBFM', 'USB', 'LSB', 'NBFM', 'Carrier/CW']
         # Create the combo box
         self._mode_tool_bar = Qt.QToolBar(self)
         self._mode_tool_bar.addWidget(Qt.QLabel("Receiver Mode" + ": "))
@@ -112,19 +105,19 @@ class golf_tee_ground_receiver(gr.top_block, Qt.QWidget):
             lambda i: self.set_mode(self._mode_options[i]))
         # Create the radio buttons
         self.top_layout.addWidget(self._mode_tool_bar)
-        self._gain_range = qtgui.Range(0.0, 79, 1.0, 60.0, 200)
-        self._gain_win = qtgui.RangeWidget(self._gain_range, self.set_gain, "RX Gain", "counter_slider", float, QtCore.Qt.Horizontal)
-        self.top_grid_layout.addWidget(self._gain_win, 0, 2, 1, 1)
-        for r in range(0, 1):
-            self.top_grid_layout.setRowStretch(r, 1)
-        for c in range(2, 3):
-            self.top_grid_layout.setColumnStretch(c, 1)
         self._freq_range = qtgui.Range(25e6, 6e9, 10, 1264500000, 2000)
         self._freq_win = qtgui.RangeWidget(self._freq_range, self.set_freq, "RX Frequency", "counter_slider", float, QtCore.Qt.Horizontal)
         self.top_grid_layout.addWidget(self._freq_win, 0, 0, 1, 1)
         for r in range(0, 1):
             self.top_grid_layout.setRowStretch(r, 1)
         for c in range(0, 1):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self._rit_range = qtgui.Range(-10000, 10000, 1, -7000, 2000)
+        self._rit_win = qtgui.RangeWidget(self._rit_range, self.set_rit, "Fine Tune", "counter_slider", float, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._rit_win, 0, 1, 1, 1)
+        for r in range(0, 1):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(1, 2):
             self.top_grid_layout.setColumnStretch(c, 1)
         self.rational_resampler_xxx_5 = filter.rational_resampler_fff(
                 interpolation=2,
@@ -265,16 +258,15 @@ class golf_tee_ground_receiver(gr.top_block, Qt.QWidget):
 
         self._qtgui_freq_sink_x_1_win = sip.wrapinstance(self.qtgui_freq_sink_x_1.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_freq_sink_x_1_win)
-        self.iio_pluto_source_0 = iio.fmcomms2_source_fc32('usb:3.3.5' if 'usb:3.3.5' else iio.get_pluto_uri(), [True, True], 32768)
-        self.iio_pluto_source_0.set_len_tag_key('packet_len')
-        self.iio_pluto_source_0.set_frequency((int(freq+rit)))
-        self.iio_pluto_source_0.set_samplerate((int(samp_rate/1)))
-        self.iio_pluto_source_0.set_gain_mode(0, 'manual')
-        self.iio_pluto_source_0.set_gain(0, gain)
-        self.iio_pluto_source_0.set_quadrature(True)
-        self.iio_pluto_source_0.set_rfdc(True)
-        self.iio_pluto_source_0.set_bbdc(True)
-        self.iio_pluto_source_0.set_filter_params('Auto', '', 0, 0)
+        self.network_udp_source_0 = network.udp_source(gr.sizeof_gr_complex, 1, 2000, 0, 1472, False, True, False)
+        self._gain_range = qtgui.Range(0.0, 79, 1.0, 60.0, 200)
+        self._gain_win = qtgui.RangeWidget(self._gain_range, self.set_gain, "RX Gain", "counter_slider", float, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._gain_win, 0, 2, 1, 1)
+        for r in range(0, 1):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(2, 3):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self.blocks_throttle2_0 = blocks.throttle( gr.sizeof_gr_complex*1, samp_rate, True, 0 if "auto" == "auto" else max( int(float(0.1) * samp_rate) if "auto" == "time" else int(0.1), 1) )
         self.blocks_selector_0 = blocks.selector(gr.sizeof_float*1,mode,0)
         self.blocks_selector_0.set_enabled(True)
         self.blocks_null_source_0_4_1_2 = blocks.null_source(gr.sizeof_float*1)
@@ -315,8 +307,9 @@ class golf_tee_ground_receiver(gr.top_block, Qt.QWidget):
         self.connect((self.blocks_null_source_0_4_1_1, 0), (self.blocks_selector_0, 1))
         self.connect((self.blocks_null_source_0_4_1_2, 0), (self.blocks_selector_0, 0))
         self.connect((self.blocks_selector_0, 0), (self.blocks_multiply_const_vxx_0, 0))
-        self.connect((self.iio_pluto_source_0, 0), (self.blocks_multiply_xx_2, 1))
-        self.connect((self.iio_pluto_source_0, 0), (self.qtgui_freq_sink_x_2, 0))
+        self.connect((self.blocks_throttle2_0, 0), (self.blocks_multiply_xx_2, 1))
+        self.connect((self.network_udp_source_0, 0), (self.blocks_throttle2_0, 0))
+        self.connect((self.network_udp_source_0, 0), (self.qtgui_freq_sink_x_2, 0))
         self.connect((self.rational_resampler_xxx_0, 0), (self.band_pass_filter_3, 0))
         self.connect((self.rational_resampler_xxx_5, 0), (self.audio_sink_0_0, 0))
         self.connect((self.rational_resampler_xxx_5, 0), (self.blocks_null_sink_2, 0))
@@ -370,7 +363,7 @@ class golf_tee_ground_receiver(gr.top_block, Qt.QWidget):
     def set_samp_rate(self, samp_rate):
         self.samp_rate = samp_rate
         self.band_pass_filter_3.set_taps(firdes.band_pass(1, (self.samp_rate/96), 4900, 5100, 200, window.WIN_HAMMING, 6.76))
-        self.iio_pluto_source_0.set_samplerate((int(self.samp_rate/1)))
+        self.blocks_throttle2_0.set_sample_rate(self.samp_rate)
         self.qtgui_freq_sink_x_1.set_frequency_range(0, self.samp_rate)
 
     def get_rit(self):
@@ -378,7 +371,6 @@ class golf_tee_ground_receiver(gr.top_block, Qt.QWidget):
 
     def set_rit(self, rit):
         self.rit = rit
-        self.iio_pluto_source_0.set_frequency((int(self.freq+self.rit)))
 
     def get_mode(self):
         return self.mode
@@ -399,14 +391,12 @@ class golf_tee_ground_receiver(gr.top_block, Qt.QWidget):
 
     def set_gain(self, gain):
         self.gain = gain
-        self.iio_pluto_source_0.set_gain(0, self.gain)
 
     def get_freq(self):
         return self.freq
 
     def set_freq(self, freq):
         self.freq = freq
-        self.iio_pluto_source_0.set_frequency((int(self.freq+self.rit)))
         self.qtgui_freq_sink_x_2.set_frequency_range((self.freq*1), self.samp_rate_tx)
 
 

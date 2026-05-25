@@ -160,7 +160,7 @@ blocks:
     label: Enable Carrier
     'true': '1'
     type: int
-    value: 'True'
+    value: 'False'
   states:
     bus_sink: false
     bus_source: false
@@ -177,7 +177,7 @@ blocks:
     label: Enable CW
     'true': '1'
     type: int
-    value: 'True'
+    value: 'False'
   states:
     bus_sink: false
     bus_source: false
@@ -960,7 +960,7 @@ blocks:
     alias: ''
     amp: '1'
     comment: 1 if cw_on else 0
-    freq: '0'
+    freq: '5000'
     maxoutbuf: '0'
     minoutbuf: '0'
     offset: '0'
@@ -975,7 +975,7 @@ blocks:
     bus_structure: null
     coordinate: [656, 2760.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: analog_sig_source_x_6
   id: analog_sig_source_x
   parameters:
@@ -1225,7 +1225,7 @@ blocks:
     bus_structure: null
     coordinate: [32, 2624.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: blocks_file_source_1_0_0
   id: blocks_file_source
   parameters:
@@ -1422,7 +1422,7 @@ blocks:
     bus_structure: null
     coordinate: [1040, 2720.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: blocks_multiply_const_vxx_0_0_1_0_0_0_0
   id: blocks_multiply_const_vxx
   parameters:
@@ -1674,7 +1674,7 @@ blocks:
     bus_structure: null
     coordinate: [928, 2712.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: blocks_multiply_xx_6
   id: blocks_multiply_xx
   parameters:
@@ -1787,7 +1787,7 @@ blocks:
     bus_structure: null
     coordinate: [1104, 2776.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: blocks_null_source_1_0
   id: blocks_null_source
   parameters:
@@ -1887,7 +1887,7 @@ blocks:
     bus_structure: null
     coordinate: [312, 2656.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: blocks_stream_to_tagged_stream_0
   id: blocks_stream_to_tagged_stream
   parameters:
@@ -1987,7 +1987,7 @@ blocks:
     bus_structure: null
     coordinate: [872, 4632.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: blocks_unpacked_to_packed_xx_0
   id: blocks_unpacked_to_packed_xx
   parameters:
@@ -2266,7 +2266,7 @@ blocks:
     bus_structure: null
     coordinate: [1136, 4444.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: low_pass_filter_0_0
   id: low_pass_filter
   parameters:
@@ -2360,7 +2360,7 @@ blocks:
     bus_structure: null
     coordinate: [1136, 4648.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: note_0_0
   id: note
   parameters:
@@ -3098,7 +3098,7 @@ blocks:
     bus_structure: null
     coordinate: [712, 2616.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: root_raised_cosine_filter_1
   id: root_raised_cosine_filter
   parameters:
@@ -3121,7 +3121,7 @@ blocks:
     bus_structure: null
     coordinate: [496, 2616.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: rx_mod_header
   id: virtual_source
   parameters:

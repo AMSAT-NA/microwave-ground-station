@@ -133,7 +133,7 @@ blocks:
     label2: ''
     label3: ''
     label4: ''
-    labels: '[''AM'', ''WBFM'', ''USB'', ''LSB'', ''NBFM'', ''Carrier'']'
+    labels: '[''AM'', ''WBFM'', ''USB'', ''LSB'', ''NBFM'', ''Carrier/CW'']'
     num_opts: '0'
     option0: '0'
     option1: '1'
@@ -882,7 +882,7 @@ blocks:
     bus_structure: null
     coordinate: [384, 472.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: freq_xlating_fir_filter_xxx_0
   id: freq_xlating_fir_filter_xxx
   parameters:
@@ -962,7 +962,7 @@ blocks:
     bus_structure: null
     coordinate: [24, 276.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: low_pass_filter_0
   id: low_pass_filter
   parameters:
@@ -1033,7 +1033,7 @@ blocks:
     bus_structure: null
     coordinate: [24, 552.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: note_0
   id: note
   parameters:
