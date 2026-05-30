@@ -1,29 +1,25 @@
 options:
   parameters:
+    alias: ''
     author: 'many: gr-digital, VE3IRR........WA1CYB, KF5IDY'
     catch_exceptions: 'True'
-    category: '[GRC Hier Blocks]'
-    cmake_opt: ''
     comment: ''
     copyright: ''
     description: Test Transceiver withTelemetry, AM, NBFM,WBFM,PSK31,CW-ID,Tone
-    gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
+    generator_class_name: PythonQtGuiGenerator
+    generator_module: gnuradio.grc.workflows.python_qt_gui
     hier_block_src_path: '.:'
     id: golf_tee_ground_receiver
     max_nouts: '0'
     output_language: python
-    placement: (0,0)
     qt_qss_theme: /usr/share/gnuradio/themes/plain.qss
     realtime_scheduling: ''
     run: 'True'
     run_command: '{python} -u {filename}'
-    run_options: prompt
-    sizing_mode: fixed
     thread_safe_setters: ''
     title: GOLF-TEE Ground Receiver
-    window_size: (1000,1000)
   states:
     bus_sink: false
     bus_source: false
@@ -133,17 +129,17 @@ blocks:
     label2: ''
     label3: ''
     label4: ''
-    labels: '[''AM'', ''WBFM'', ''USB'', ''LSB'', ''NBFM'', ''Carrier/CW'']'
+    labels: '[''AM'', ''WBFM'', ''USB'', ''LSB'', ''NBFM'']'
     num_opts: '0'
     option0: '0'
     option1: '1'
     option2: '2'
     option3: '3'
     option4: '4'
-    options: '[0, 1, 2, 3, 4, 5]'
+    options: '[0, 1, 2, 3, 4]'
     orient: Qt.QVBoxLayout
     type: int
-    value: '5'
+    value: '4'
     widget: combo_box
   states:
     bus_sink: false
@@ -178,7 +174,7 @@ blocks:
     orient: QtCore.Qt.Horizontal
     rangeType: float
     start: '-10000'
-    step: '1'
+    step: '100'
     stop: '10000'
     value: '-7000'
     widget: counter_slider
@@ -495,31 +491,6 @@ blocks:
     coordinate: [272, 1484.0]
     rotation: 0
     state: disabled
-- name: band_pass_filter_3
-  id: band_pass_filter
-  parameters:
-    affinity: ''
-    alias: ''
-    beta: '6.76'
-    comment: 'Sample rate: 24k'
-    decim: '1'
-    gain: '1'
-    high_cutoff_freq: '5100'
-    interp: '1'
-    low_cutoff_freq: '4900'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    samp_rate: samp_rate/96
-    type: fir_filter_fff
-    width: '200'
-    win: window.WIN_HAMMING
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1336, 372.0]
-    rotation: 0
-    state: enabled
 - name: blocks_add_xx_1
   id: blocks_add_xx
   parameters:
@@ -586,22 +557,6 @@ blocks:
     coordinate: [600, 2064.0]
     rotation: 0
     state: disabled
-- name: blocks_complex_to_real_1
-  id: blocks_complex_to_real
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: 'sample rate: 2.304M'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1000, 440.0]
-    rotation: 0
-    state: enabled
 - name: blocks_complex_to_real_2
   id: blocks_complex_to_real
   parameters:
@@ -725,25 +680,6 @@ blocks:
     coordinate: [1120, 888.0]
     rotation: 0
     state: enabled
-- name: blocks_null_source_0_4
-  id: blocks_null_source
-  parameters:
-    affinity: ''
-    alias: ''
-    bus_structure_source: '[[0,],]'
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_outputs: '1'
-    type: float
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [192, 1152.0]
-    rotation: 0
-    state: disabled
 - name: blocks_null_source_0_4_0
   id: blocks_null_source
   parameters:
@@ -849,7 +785,7 @@ blocks:
     input_index: mode
     maxoutbuf: '0'
     minoutbuf: '0'
-    num_inputs: '6'
+    num_inputs: '5'
     num_outputs: '1'
     output_index: '0'
     showports: 'True'
@@ -882,7 +818,7 @@ blocks:
     bus_structure: null
     coordinate: [384, 472.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: freq_xlating_fir_filter_xxx_0
   id: freq_xlating_fir_filter_xxx
   parameters:
@@ -955,14 +891,14 @@ blocks:
     rfdc: 'True'
     samplerate: int(samp_rate/1)
     type: fc32
-    uri: usb:3.3.5
+    uri: usb:1.8.5
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [24, 276.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: low_pass_filter_0
   id: low_pass_filter
   parameters:
@@ -984,7 +920,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [536, 684.0]
+    coordinate: [496, 608.0]
     rotation: 0
     state: disabled
 - name: low_pass_filter_1
@@ -1033,7 +969,7 @@ blocks:
     bus_structure: null
     coordinate: [24, 552.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: note_0
   id: note
   parameters:
@@ -1396,7 +1332,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [992, 264.0]
+    coordinate: [1088, 416.0]
     rotation: 0
     state: enabled
 - name: qtgui_number_sink_0
@@ -1462,28 +1398,6 @@ blocks:
     coordinate: [568, 2680.0]
     rotation: 0
     state: disabled
-- name: rational_resampler_xxx_0
-  id: rational_resampler_xxx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: 'sample rate in: 2.304M
-
-      sample rate out: 24k'
-    decim: '96'
-    fbw: '0'
-    interp: '1'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    taps: '[]'
-    type: fff
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1168, 408.0]
-    rotation: 0
-    state: enabled
 - name: rational_resampler_xxx_5
   id: rational_resampler_xxx
   parameters:
@@ -1623,19 +1537,6 @@ blocks:
     coordinate: [504, 2392.0]
     rotation: 0
     state: disabled
-- name: virtual_sink_9
-  id: virtual_sink
-  parameters:
-    alias: ''
-    comment: 'sample rate: 24k'
-    stream_id: carrierrx
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1616, 432.0]
-    rotation: 0
-    state: enabled
 - name: virtual_source_0
   id: virtual_source
   parameters:
@@ -1779,19 +1680,6 @@ blocks:
     coordinate: [304, 1088.0]
     rotation: 0
     state: disabled
-- name: virtual_source_9
-  id: virtual_source
-  parameters:
-    alias: ''
-    comment: 'sample rate: 24k'
-    stream_id: carrierrx
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [304, 1144.0]
-    rotation: 0
-    state: enabled
 
 connections:
 - [analog_agc_xx_0, '0', low_pass_filter_1, '0']
@@ -1807,20 +1695,16 @@ connections:
 - [band_pass_filter_1, '0', blocks_complex_to_real_0, '0']
 - [band_pass_filter_2, '0', blocks_add_xx_1, '0']
 - [band_pass_filter_2_0, '0', blocks_add_xx_1, '1']
-- [band_pass_filter_3, '0', virtual_sink_9, '0']
 - [blocks_add_xx_1, '0', blocks_multiply_xx_0, '0']
 - [blocks_complex_to_mag_squared_0, '0', blocks_integrate_xx_0, '0']
 - [blocks_complex_to_real_0, '0', virtual_sink_5, '0']
 - [blocks_complex_to_real_0_0, '0', virtual_sink_6, '0']
-- [blocks_complex_to_real_1, '0', rational_resampler_xxx_0, '0']
 - [blocks_complex_to_real_2, '0', band_pass_filter_0, '0']
 - [blocks_integrate_xx_0, '0', blocks_nlog10_ff_0, '0']
 - [blocks_multiply_const_vxx_0, '0', rational_resampler_xxx_5, '0']
 - [blocks_multiply_xx_0, '0', blocks_complex_to_real_2, '0']
-- [blocks_multiply_xx_2, '0', blocks_complex_to_real_1, '0']
 - [blocks_multiply_xx_2, '0', qtgui_freq_sink_x_2_0, '0']
 - [blocks_nlog10_ff_0, '0', probe_signal, '0']
-- [blocks_null_source_0_4, '0', blocks_selector_0, '5']
 - [blocks_null_source_0_4_0, '0', blocks_selector_0, '4']
 - [blocks_null_source_0_4_1, '0', blocks_selector_0, '3']
 - [blocks_null_source_0_4_1_0, '0', blocks_selector_0, '2']
@@ -1840,7 +1724,6 @@ connections:
 - [low_pass_filter_1, '0', virtual_sink_7, '0']
 - [network_udp_source_0, '0', blocks_throttle2_0, '0']
 - [network_udp_source_0, '0', qtgui_freq_sink_x_2, '0']
-- [rational_resampler_xxx_0, '0', band_pass_filter_3, '0']
 - [rational_resampler_xxx_5, '0', audio_sink_0_0, '0']
 - [rational_resampler_xxx_5, '0', blocks_null_sink_2, '0']
 - [rational_resampler_xxx_5, '0', qtgui_freq_sink_x_1, '0']
@@ -1857,8 +1740,7 @@ connections:
 - [virtual_source_6, '0', blocks_selector_0, '3']
 - [virtual_source_7, '0', analog_nbfm_rx_0, '0']
 - [virtual_source_8, '0', blocks_selector_0, '4']
-- [virtual_source_9, '0', blocks_selector_0, '5']
 
 metadata:
   file_format: 1
-  grc_version: 3.10.9.2
+  grc_version: 3.10.12.0

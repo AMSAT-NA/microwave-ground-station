@@ -1,29 +1,25 @@
 options:
   parameters:
+    alias: ''
     author: 'many: gr-digital, VE3IRR........WA1CYB, KF5IDY'
     catch_exceptions: 'True'
-    category: '[GRC Hier Blocks]'
-    cmake_opt: ''
     comment: ''
     copyright: ''
     description: Test Transceiver withTelemetry, AM, NBFM,WBFM,PSK31,CW-ID,Tone
-    gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
+    generator_class_name: PythonQtGuiGenerator
+    generator_module: gnuradio.grc.workflows.python_qt_gui
     hier_block_src_path: '.:'
     id: golf_tee_ground_transmitter
     max_nouts: '0'
     output_language: python
-    placement: (0,0)
     qt_qss_theme: ''
     realtime_scheduling: ''
     run: 'True'
     run_command: '{python} -u {filename}'
-    run_options: prompt
-    sizing_mode: fixed
     thread_safe_setters: ''
     title: GOLF-TEE Ground Transmitter
-    window_size: (1000,1000)
   states:
     bus_sink: false
     bus_source: false
@@ -166,23 +162,6 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [1096, 1976.0]
-    rotation: 0
-    state: enabled
-- name: cw_enable
-  id: variable_qtgui_check_box
-  parameters:
-    comment: ''
-    'false': '0'
-    gui_hint: ''
-    label: Enable CW
-    'true': '1'
-    type: int
-    value: 'False'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1040, 2592.0]
     rotation: 0
     state: enabled
 - name: data_enable
@@ -953,29 +932,6 @@ blocks:
     coordinate: [1592, 2432.0]
     rotation: 0
     state: enabled
-- name: analog_sig_source_x_5
-  id: analog_sig_source_x
-  parameters:
-    affinity: ''
-    alias: ''
-    amp: '1'
-    comment: 1 if cw_on else 0
-    freq: '5000'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    offset: '0'
-    phase: '0'
-    samp_rate: audio_rate
-    showports: 'False'
-    type: complex
-    waveform: analog.GR_COS_WAVE
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [656, 2760.0]
-    rotation: 0
-    state: enabled
 - name: analog_sig_source_x_6
   id: analog_sig_source_x
   parameters:
@@ -1006,7 +962,7 @@ blocks:
     alias: ''
     amp: 1/1
     comment: 'Sample Rate: 48k'
-    freq: 5e3
+    freq: 50e3
     maxoutbuf: '0'
     minoutbuf: '0'
     offset: '0'
@@ -1172,7 +1128,7 @@ blocks:
     comment: 'Sample Rate: 48k'
     maxoutbuf: '0'
     minoutbuf: '0'
-    num_inputs: '3'
+    num_inputs: '2'
     type: complex
     vlen: '1'
   states:
@@ -1204,28 +1160,6 @@ blocks:
     coordinate: [24, 352.0]
     rotation: 0
     state: disabled
-- name: blocks_file_source_1_0
-  id: blocks_file_source
-  parameters:
-    affinity: ''
-    alias: ''
-    begin_tag: pmt.PMT_NIL
-    comment: This is for GS Testing.. Use other root file normally
-    file: /media/psf/Dropbox/Cabinet1/AMSAT/ASCENT/Microwave Ground Station/wrk/golf_tee_ground_transmitter/id_msg.vec
-    length: '0'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    offset: '0'
-    repeat: 'True'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [32, 2624.0]
-    rotation: 0
-    state: enabled
 - name: blocks_file_source_1_0_0
   id: blocks_file_source
   parameters:
@@ -1405,24 +1339,6 @@ blocks:
     coordinate: [936, 3032.0]
     rotation: 0
     state: disabled
-- name: blocks_multiply_const_vxx_0_0_1_0_0_0
-  id: blocks_multiply_const_vxx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    const: cw_enable
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1040, 2720.0]
-    rotation: 0
-    state: enabled
 - name: blocks_multiply_const_vxx_0_0_1_0_0_0_0
   id: blocks_multiply_const_vxx
   parameters:
@@ -1657,24 +1573,6 @@ blocks:
     coordinate: [1872, 2384.0]
     rotation: 0
     state: enabled
-- name: blocks_multiply_xx_5
-  id: blocks_multiply_xx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_inputs: '2'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [928, 2712.0]
-    rotation: 0
-    state: enabled
 - name: blocks_multiply_xx_6
   id: blocks_multiply_xx
   parameters:
@@ -1769,25 +1667,6 @@ blocks:
     coordinate: [128, 4800.0]
     rotation: 0
     state: enabled
-- name: blocks_null_source_1
-  id: blocks_null_source
-  parameters:
-    affinity: ''
-    alias: ''
-    bus_structure_source: '[[0,],]'
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    num_outputs: '1'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1104, 2776.0]
-    rotation: 0
-    state: disabled
 - name: blocks_null_source_1_0
   id: blocks_null_source
   parameters:
@@ -1866,28 +1745,6 @@ blocks:
     coordinate: [240, 960.0]
     rotation: 0
     state: disabled
-- name: blocks_repeat_1
-  id: blocks_repeat
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: '6=~ 5wpm
-
-      3=~ 13 wpm
-
-      12=~2 wpm'
-    interp: int(3)
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    type: complex
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [312, 2656.0]
-    rotation: 0
-    state: enabled
 - name: blocks_stream_to_tagged_stream_0
   id: blocks_stream_to_tagged_stream
   parameters:
@@ -1987,7 +1844,7 @@ blocks:
     bus_structure: null
     coordinate: [872, 4632.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: blocks_unpacked_to_packed_xx_0
   id: blocks_unpacked_to_packed_xx
   parameters:
@@ -2259,14 +2116,14 @@ blocks:
     len_tag_key: ''
     samplerate: int(samp_rate_tx/1)
     type: fc32
-    uri: usb:3.2.5
+    uri: usb:1.7.5
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [1136, 4444.0]
     rotation: 0
-    state: disabled
+    state: enabled
 - name: low_pass_filter_0_0
   id: low_pass_filter
   parameters:
@@ -2360,7 +2217,7 @@ blocks:
     bus_structure: null
     coordinate: [1136, 4648.0]
     rotation: 0
-    state: enabled
+    state: disabled
 - name: note_0_0
   id: note
   parameters:
@@ -3076,52 +2933,6 @@ blocks:
     coordinate: [976, 2248.0]
     rotation: 0
     state: disabled
-- name: root_raised_cosine_filter_0
-  id: root_raised_cosine_filter
-  parameters:
-    affinity: ''
-    alias: ''
-    alpha: '0.35'
-    comment: ''
-    decim: '1'
-    gain: '1'
-    interp: '1'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    ntaps: '200'
-    samp_rate: audio_rate
-    sym_rate: '5'
-    type: fir_filter_ccf
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [712, 2616.0]
-    rotation: 0
-    state: enabled
-- name: root_raised_cosine_filter_1
-  id: root_raised_cosine_filter
-  parameters:
-    affinity: ''
-    alias: ''
-    alpha: '0.35'
-    comment: ''
-    decim: '1'
-    gain: '1'
-    interp: '1'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    ntaps: '200'
-    samp_rate: audio_rate
-    sym_rate: '5'
-    type: fir_filter_ccf
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [496, 2616.0]
-    rotation: 0
-    state: enabled
 - name: rx_mod_header
   id: virtual_source
   parameters:
@@ -3401,7 +3212,6 @@ connections:
 - [analog_sig_source_x_3, '0', blocks_multiply_xx_3, '1']
 - [analog_sig_source_x_3_0, '0', blocks_multiply_xx_3_0, '1']
 - [analog_sig_source_x_4, '0', blocks_multiply_xx_4, '1']
-- [analog_sig_source_x_5, '0', blocks_multiply_xx_5, '1']
 - [analog_sig_source_x_6, '0', blocks_multiply_xx_6, '1']
 - [analog_sig_source_x_6_0, '0', blocks_multiply_const_vxx_0_0_1_0_0_0_0_0, '0']
 - [analog_wfm_tx_0, '0', rational_resampler_xxx_0, '0']
@@ -3415,7 +3225,6 @@ connections:
 - [blocks_add_xx_1_0_0, '0', rational_resampler_xxx_2_0_0_0_0, '0']
 - [blocks_add_xx_2, '0', rational_resampler_xxx_2, '0']
 - [blocks_file_source_0_4_0, '0', blocks_throttle2_0, '0']
-- [blocks_file_source_1_0, '0', blocks_repeat_1, '0']
 - [blocks_file_source_1_0_0, '0', digital_map_bb_0, '0']
 - [blocks_float_to_complex_0, '0', low_pass_filter_1_0, '0']
 - [blocks_float_to_complex_0_0, '0', band_pass_filter_0_1, '0']
@@ -3426,7 +3235,6 @@ connections:
 - [blocks_multiply_const_vxx_0_0_1, '0', blocks_add_xx_1_0_0, '0']
 - [blocks_multiply_const_vxx_0_0_1_0, '0', blocks_add_xx_1_0, '1']
 - [blocks_multiply_const_vxx_0_0_1_0_0, '0', blocks_add_xx_1_0, '0']
-- [blocks_multiply_const_vxx_0_0_1_0_0_0, '0', blocks_add_xx_2, '2']
 - [blocks_multiply_const_vxx_0_0_1_0_0_0_0, '0', blocks_add_xx_2, '1']
 - [blocks_multiply_const_vxx_0_0_1_0_0_0_0_0, '0', blocks_add_xx_2, '0']
 - [blocks_multiply_const_vxx_0_0_1_0_0_0_0_0_0, '0', virtual_sink_5, '0']
@@ -3444,18 +3252,15 @@ connections:
 - [blocks_multiply_xx_3, '0', blocks_multiply_const_vxx_0_0, '0']
 - [blocks_multiply_xx_3_0, '0', blocks_multiply_const_vxx_0, '0']
 - [blocks_multiply_xx_4, '0', virtual_sink_8, '0']
-- [blocks_multiply_xx_5, '0', blocks_multiply_const_vxx_0_0_1_0_0_0, '0']
 - [blocks_multiply_xx_6, '0', blocks_multiply_const_vxx_0_0_1_0_0_0_0, '0']
 - [blocks_null_source_0, '0', blocks_add_xx_0, '0']
 - [blocks_null_source_0_0, '0', blocks_add_xx_0, '1']
 - [blocks_null_source_0_1, '0', blocks_add_xx_0, '2']
 - [blocks_null_source_0_2, '0', blocks_add_xx_0, '3']
-- [blocks_null_source_1, '0', blocks_add_xx_2, '2']
 - [blocks_null_source_1_0, '0', blocks_add_xx_2, '0']
 - [blocks_null_source_1_1, '0', blocks_add_xx_2, '1']
 - [blocks_repack_bits_bb_0, '0', digital_map_bb_1, '0']
 - [blocks_repack_bits_bb_0_0, '0', digital_map_bb_1_0, '0']
-- [blocks_repeat_1, '0', root_raised_cosine_filter_1, '0']
 - [blocks_stream_to_tagged_stream_0, '0', pdu_tagged_stream_to_pdu_0, '0']
 - [blocks_tagged_stream_multiply_length_0, '0', low_pass_filter_0_0, '0']
 - [blocks_tagged_stream_mux_0, '0', digital_burst_shaper_xx_0, '0']
@@ -3486,8 +3291,6 @@ connections:
 - [rational_resampler_xxx_2_0_0_0_0, '0', blocks_multiply_xx_0_0_0, '0']
 - [rational_resampler_xxx_2_0_0_0_0_0, '0', blocks_multiply_xx_0_0, '0']
 - [rational_resampler_xxx_3, '0', blocks_multiply_xx_6, '0']
-- [root_raised_cosine_filter_0, '0', blocks_multiply_xx_5, '0']
-- [root_raised_cosine_filter_1, '0', root_raised_cosine_filter_0, '0']
 - [rx_mod_header, '0', blocks_tagged_stream_mux_0, '0']
 - [rx_mod_payload, '0', blocks_tagged_stream_mux_0, '1']
 - [virtual_source_0, '0', fec_async_encoder_0, in]
@@ -3502,4 +3305,4 @@ connections:
 
 metadata:
   file_format: 1
-  grc_version: 3.10.9.2
+  grc_version: 3.10.12.0
